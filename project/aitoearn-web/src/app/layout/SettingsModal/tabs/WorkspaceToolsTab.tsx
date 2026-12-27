@@ -1,5 +1,5 @@
 /**
- * WorkspaceToolsTab - 工作台配置、频道授权与 PostPilot 浏览器扩展中心
+ * WorkspaceToolsTab - 工作台配置、频道授权与 ContentPilot 浏览器扩展中心
  * 集中收纳原侧边栏底部的「配置管理」「我的频道」「浏览器插件」
  */
 
@@ -47,7 +47,7 @@ export function WorkspaceToolsTab({ onClose }: WorkspaceToolsTabProps) {
           <div className="space-y-0.5">
             <h4 className="text-sm font-semibold text-foreground">配置管理</h4>
             <p className="text-xs leading-relaxed text-muted-foreground">
-              统一查看和调整 PostPilot 本地运行参数、AI 引擎默认路由及第三方服务环境变量。
+              统一查看和调整 ContentPilot 本地运行参数、AI 引擎默认路由及第三方服务环境变量。
             </p>
           </div>
         </div>
@@ -97,7 +97,7 @@ export function WorkspaceToolsTab({ onClose }: WorkspaceToolsTabProps) {
         </Button>
       </div>
 
-      {/* 3. PostPilot 浏览器插件 */}
+      {/* 3. ContentPilot 浏览器插件 */}
       <div className="rounded-2xl border border-border/80 bg-card p-4 space-y-3">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
           <div className="flex items-start gap-3">
@@ -106,7 +106,7 @@ export function WorkspaceToolsTab({ onClose }: WorkspaceToolsTabProps) {
             </span>
             <div className="space-y-0.5">
               <div className="flex items-center gap-2">
-                <h4 className="text-sm font-semibold text-foreground">PostPilot 浏览器插件</h4>
+                <h4 className="text-sm font-semibold text-foreground">ContentPilot 浏览器插件</h4>
                 <span className={cn(
                   'rounded-full px-2 py-0.5 text-[10.5px] font-medium',
                   pluginReady ? 'bg-emerald-500/10 text-emerald-700' : 'bg-muted text-muted-foreground',
@@ -116,7 +116,7 @@ export function WorkspaceToolsTab({ onClose }: WorkspaceToolsTabProps) {
                 </span>
               </div>
               <p className="text-xs leading-relaxed text-muted-foreground">
-                安装本地 Manifest V3 扩展后，可从 PostPilot 直接桥接小红书、抖音与视频号创作者后台。
+                安装本地 Manifest V3 扩展后，可从 ContentPilot 直接桥接小红书、抖音与视频号创作者后台。
               </p>
             </div>
           </div>
@@ -147,7 +147,7 @@ export function WorkspaceToolsTab({ onClose }: WorkspaceToolsTabProps) {
         <Button asChild variant="ghost" size="sm" className="h-8 gap-1.5 text-xs text-muted-foreground hover:text-foreground">
           <Link href={DOCS_URL} onClick={onClose}>
             <BookOpen className="h-3.5 w-3.5" />
-            PostPilot 帮助文档
+            ContentPilot 帮助文档
           </Link>
         </Button>
       </div>

@@ -43,7 +43,7 @@ function sanitizeFileName(raw: string): string {
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, 60)
-  return cleaned || 'PostPilot-创作策划汇总'
+  return cleaned || 'ContentPilot-创作策划汇总'
 }
 
 function formatDateStamp(date = new Date()): string {
@@ -245,7 +245,7 @@ function buildStyledDocumentHtml(title: string, turns: NormalizedTurn[], forWord
 <html ${docAttrs}>
 <head>
   <meta charset="UTF-8" />
-  <title>${safeTitle} - PostPilot 创作汇总</title>
+  <title>${safeTitle} - ContentPilot 创作汇总</title>
   <style>
     body {
       font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
@@ -337,7 +337,7 @@ function buildStyledDocumentHtml(title: string, turns: NormalizedTurn[], forWord
 <body>
   <div class="page">
     <header class="doc-header">
-      <div class="brand">PostPilot · 创作策划导出汇总</div>
+      <div class="brand">ContentPilot · 创作策划导出汇总</div>
       <h1>${safeTitle}</h1>
       <div class="meta">导出时间：${exportedAt} · 共 ${turns.length} 轮内容记录</div>
     </header>
@@ -370,7 +370,7 @@ function buildMarkdownContent(title: string, turns: NormalizedTurn[]): string {
   const parts = [
     `# ${title}`,
     '',
-    `> 导出自 PostPilot · 导出时间：${exportedAt} · 共 ${turns.length} 条记录`,
+    `> 导出自 ContentPilot · 导出时间：${exportedAt} · 共 ${turns.length} 条记录`,
     '',
     '---',
     '',
@@ -417,7 +417,7 @@ export function ChatExportMenu({ title, messages }: ChatExportMenuProps) {
 
   const handleExportWord = () => {
     if (!ensureHasContent()) return
-    const html = buildStyledDocumentHtml(title || 'PostPilot 创作汇总', turns, true)
+    const html = buildStyledDocumentHtml(title || 'ContentPilot 创作汇总', turns, true)
     const blob = new Blob([`\uFEFF${html}`], { type: 'application/msword;charset=utf-8' })
     triggerBlobDownload(blob, `${baseName}.doc`)
     setOpen(false)
@@ -426,7 +426,7 @@ export function ChatExportMenu({ title, messages }: ChatExportMenuProps) {
 
   const handleExportPdf = () => {
     if (!ensureHasContent()) return
-    const html = buildStyledDocumentHtml(title || 'PostPilot 创作汇总', turns, false)
+    const html = buildStyledDocumentHtml(title || 'ContentPilot 创作汇总', turns, false)
     const printWin = window.open('', '_blank', 'width=960,height=780')
     if (!printWin) {
       // 浏览器拦截弹窗时降级直接下载可打印 HTML
@@ -452,7 +452,7 @@ export function ChatExportMenu({ title, messages }: ChatExportMenuProps) {
 
   const handleExportHtml = () => {
     if (!ensureHasContent()) return
-    const html = buildStyledDocumentHtml(title || 'PostPilot 创作汇总', turns, false)
+    const html = buildStyledDocumentHtml(title || 'ContentPilot 创作汇总', turns, false)
     const blob = new Blob([html], { type: 'text/html;charset=utf-8' })
     triggerBlobDownload(blob, `${baseName}.html`)
     setOpen(false)
@@ -461,7 +461,7 @@ export function ChatExportMenu({ title, messages }: ChatExportMenuProps) {
 
   const handleExportCsv = () => {
     if (!ensureHasContent()) return
-    const csv = buildCsvContent(title || 'PostPilot 创作汇总', turns)
+    const csv = buildCsvContent(title || 'ContentPilot 创作汇总', turns)
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' })
     triggerBlobDownload(blob, `${baseName}.csv`)
     setOpen(false)
@@ -470,7 +470,7 @@ export function ChatExportMenu({ title, messages }: ChatExportMenuProps) {
 
   const handleExportMarkdown = () => {
     if (!ensureHasContent()) return
-    const md = buildMarkdownContent(title || 'PostPilot 创作汇总', turns)
+    const md = buildMarkdownContent(title || 'ContentPilot 创作汇总', turns)
     const blob = new Blob([md], { type: 'text/markdown;charset=utf-8' })
     triggerBlobDownload(blob, `${baseName}.md`)
     setOpen(false)

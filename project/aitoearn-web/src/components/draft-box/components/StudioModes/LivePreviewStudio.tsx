@@ -1266,7 +1266,7 @@ export function LivePreviewStudio({ groupId }: { groupId: string }) {
                           <div className="flex items-center justify-between text-[9px] text-muted-foreground">
                             <span className="flex items-center gap-1">
                               <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-primary/15 text-[8px] font-bold text-primary">P</span>
-                              PostPilot
+                              ContentPilot
                             </span>
                             <span className="inline-flex items-center gap-0.5"><Heart className="h-2.5 w-2.5" /> 1.2k</span>
                           </div>
@@ -1360,7 +1360,7 @@ export function LivePreviewStudio({ groupId }: { groupId: string }) {
 
                     <div className="relative z-10 mt-auto flex items-end justify-between bg-gradient-to-t from-black/80 via-black/30 to-transparent px-3.5 pb-4 pt-14 pointer-events-none">
                       <div className="max-w-[78%] space-y-1">
-                        <div className="text-xs font-bold">{platform === 'wxSph' ? 'PostPilot 创作者 · 视频号' : '@PostPilot 创作者'}</div>
+                        <div className="text-xs font-bold">{platform === 'wxSph' ? 'ContentPilot 创作者 · 视频号' : '@ContentPilot 创作者'}</div>
                         <div className="text-[11px] font-semibold leading-snug">{title.trim() || '短视频标题预览'}</div>
                         <div className="line-clamp-2 text-[10px] leading-relaxed text-white/85">
                           {caption.trim() || '短视频文案预览…'}
@@ -1401,7 +1401,7 @@ export function LivePreviewStudio({ groupId }: { groupId: string }) {
                           </div>
                           <div>
                             <div className="flex items-center gap-1 text-xs font-bold leading-tight">
-                              <span>PostPilot Studio</span>
+                              <span>ContentPilot Studio</span>
                               <BadgeCheck className="h-3.5 w-3.5 fill-[#1D9BF0] text-white" />
                             </div>
                             <div className="text-[10.5px] text-muted-foreground">@PostPilot_AI</div>
@@ -1464,7 +1464,7 @@ export function LivePreviewStudio({ groupId }: { groupId: string }) {
 
                       {/* 时间戳与字数提示 */}
                       <div className="flex items-center justify-between border-b border-border/60 pb-2 text-[10.5px] text-muted-foreground">
-                        <span>上午 9:41 · PostPilot Web</span>
+                        <span>上午 9:41 · ContentPilot Web</span>
                         <span className="tabular-nums font-medium">{(title + caption).length} / 280 字</span>
                       </div>
 
@@ -1530,7 +1530,7 @@ export function LivePreviewStudio({ groupId }: { groupId: string }) {
                         <div className="flex items-center gap-2">
                           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#FB7299] text-xs font-bold text-white">P</div>
                           <div>
-                            <div className="text-xs font-semibold text-foreground">PostPilot 创作者</div>
+                            <div className="text-xs font-semibold text-foreground">ContentPilot 创作者</div>
                             <div className="text-[10px] text-muted-foreground">12.6万粉丝 · 48投稿</div>
                           </div>
                         </div>
@@ -1626,7 +1626,7 @@ export function LivePreviewStudio({ groupId }: { groupId: string }) {
                         <div className="flex items-center gap-2">
                           <div className="flex h-8 w-8 items-center justify-center rounded-full bg-red-600 text-xs font-bold text-white">P</div>
                           <div>
-                            <div className="text-xs font-semibold">PostPilot Studio</div>
+                            <div className="text-xs font-semibold">ContentPilot Studio</div>
                             <div className="text-[10px] text-muted-foreground">45.2K subscribers</div>
                           </div>
                         </div>
@@ -1663,7 +1663,7 @@ export function LivePreviewStudio({ groupId }: { groupId: string }) {
                         <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[#14151a] text-[10px] font-bold text-white">
                           P
                         </div>
-                        <span className="text-[11px] font-semibold">PostPilot 创作者</span>
+                        <span className="text-[11px] font-semibold">ContentPilot 创作者</span>
                       </div>
                       <div className="flex items-center gap-1.5">
                         {platform === 'xhs' ? (

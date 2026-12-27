@@ -34,14 +34,14 @@ function getBuiltinContent(slug: DocumentSlug, isZh: boolean): BuiltinDocContent
   if (slug === 'privacy-policy') {
     return isZh
       ? {
-          badge: 'PostPilot 隐私政策',
+          badge: 'ContentPilot 隐私政策',
           updatedAt: '最后更新：2026 年 11 月',
-          summary: 'PostPilot 采用本地优先（Local-First）架构设计，致力于在您掌控自有数据与凭证的前提下，提供高效的 AI 视觉创作与多平台社媒发布体验。',
+          summary: 'ContentPilot 采用本地优先（Local-First）架构设计，致力于在您掌控自有数据与凭证的前提下，提供高效的 AI 视觉创作与多平台社媒发布体验。',
           sections: [
             {
               title: '1. 本地数据存储原则',
               paragraphs: [
-                '当您在本地环境运行 PostPilot 时，所有生成的图片、视频、画布节点、多维改图记录、排版草稿及发布待办任务均默认保存在您本机的数据库与对象存储（RustFS）中，PostPilot 不会主动将您的私有创作素材上传至第三方中心服务器。',
+                '当您在本地环境运行 ContentPilot 时，所有生成的图片、视频、画布节点、多维改图记录、排版草稿及发布待办任务均默认保存在您本机的数据库与对象存储（RustFS）中，ContentPilot 不会主动将您的私有创作素材上传至第三方中心服务器。',
               ],
               bullets: [
                 '素材与草稿数据：仅存储于您可控的本地实例目录。',
@@ -52,11 +52,11 @@ function getBuiltinContent(slug: DocumentSlug, isZh: boolean): BuiltinDocContent
             {
               title: '2. 本机模型引擎与授权凭证隔离',
               paragraphs: [
-                'PostPilot 通过仅监听本机回环地址（127.0.0.1）且需要独立令牌鉴权的本地桥接服务调用已安装的官方客户端或 CLI（包括 Antigravity、Codex、即梦 AI、Grok 与 WorkBuddy）。',
+                'ContentPilot 通过仅监听本机回环地址（127.0.0.1）且需要独立令牌鉴权的本地桥接服务调用已安装的官方客户端或 CLI（包括 Antigravity、Codex、即梦 AI、Grok 与 WorkBuddy）。',
               ],
               bullets: [
-                '网页扫码或 OAuth 授权均直接跳转对应模型官方域名完成，PostPilot 不记录您的明文密码。',
-                'WorkBuddy 登录态采用独立隔离目录，退出 PostPilot 登录不会影响您原有的桌面端会话。',
+                '网页扫码或 OAuth 授权均直接跳转对应模型官方域名完成，ContentPilot 不记录您的明文密码。',
+                'WorkBuddy 登录态采用独立隔离目录，退出 ContentPilot 登录不会影响您原有的桌面端会话。',
                 '当您选择调用第三方云端 API（OpenAI、Anthropic、Gemini、DeepSeek 等）时，仅在您触发生成任务时将对应提示词或参考图发送至您配置的接口端点。',
               ],
             },
@@ -75,14 +75,14 @@ function getBuiltinContent(slug: DocumentSlug, isZh: boolean): BuiltinDocContent
           ],
         }
       : {
-          badge: 'PostPilot Privacy Policy',
+          badge: 'ContentPilot Privacy Policy',
           updatedAt: 'Last Updated: November 2026',
-          summary: 'PostPilot is engineered with a local-first architecture so your creative assets, drafts, and model credentials remain under your direct control.',
+          summary: 'ContentPilot is engineered with a local-first architecture so your creative assets, drafts, and model credentials remain under your direct control.',
           sections: [
             {
               title: '1. Local-First Asset Storage',
               paragraphs: [
-                'When running PostPilot locally, generated images, videos, canvas states, multi-dimensional edits, and scheduled publishing drafts are stored in your own local database and object storage instance rather than uploaded to external PostPilot servers.',
+                'When running ContentPilot locally, generated images, videos, canvas states, multi-dimensional edits, and scheduled publishing drafts are stored in your own local database and object storage instance rather than uploaded to external ContentPilot servers.',
               ],
               bullets: [
                 'Creative assets & drafts remain strictly inside your local deployment.',
@@ -93,10 +93,10 @@ function getBuiltinContent(slug: DocumentSlug, isZh: boolean): BuiltinDocContent
             {
               title: '2. Local Model Bridge & Credential Isolation',
               paragraphs: [
-                'PostPilot communicates with local CLIs (Antigravity, Codex, Dreamina, Grok, WorkBuddy) over a token-authenticated loopback bridge on 127.0.0.1.',
+                'ContentPilot communicates with local CLIs (Antigravity, Codex, Dreamina, Grok, WorkBuddy) over a token-authenticated loopback bridge on 127.0.0.1.',
               ],
               bullets: [
-                'Browser sign-in flows happen directly on the official provider domain; PostPilot never stores plaintext passwords.',
+                'Browser sign-in flows happen directly on the official provider domain; ContentPilot never stores plaintext passwords.',
                 'WorkBuddy auth sessions live in an isolated workspace directory independent from your desktop app.',
                 'Third-party API keys are only used to send requests to the endpoints you explicitly configure.',
               ],
@@ -120,20 +120,20 @@ function getBuiltinContent(slug: DocumentSlug, isZh: boolean): BuiltinDocContent
   if (slug === 'terms-of-service') {
     return isZh
       ? {
-          badge: 'PostPilot 服务条款',
+          badge: 'ContentPilot 服务条款',
           updatedAt: '最后更新：2026 年 11 月',
-          summary: '欢迎使用 PostPilot AI 视觉创作与社媒发布工作台。使用本软件即表示您同意遵守以下使用规范与合规条款。',
+          summary: '欢迎使用 ContentPilot AI 视觉创作与社媒发布工作台。使用本软件即表示您同意遵守以下使用规范与合规条款。',
           sections: [
             {
               title: '1. 服务范围与定位',
               paragraphs: [
-                'PostPilot 是一款面向个人创作者、设计团队与品牌运营的本地优先 AI 内容创作、仿真排版与多平台发布效率工具，提供快捷工作台、无限画布、多维改图、仿真手机排版工坊、发布待办以及本机多模型接入能力。',
+                'ContentPilot 是一款面向个人创作者、设计团队与品牌运营的本地优先 AI 内容创作、仿真排版与多平台发布效率工具，提供快捷工作台、无限画布、多维改图、仿真手机排版工坊、发布待办以及本机多模型接入能力。',
               ],
             },
             {
               title: '2. AI 生成内容权属与合规责任',
               paragraphs: [
-                '您通过 PostPilot 创作并生成的文案、商业图片、短视频与排版作品归您本人或您所代表的机构所有，同时需遵守所调用底层模型服务商的使用协议及适用法律法规。',
+                '您通过 ContentPilot 创作并生成的文案、商业图片、短视频与排版作品归您本人或您所代表的机构所有，同时需遵守所调用底层模型服务商的使用协议及适用法律法规。',
               ],
               bullets: [
                 '请勿使用本工具生成违法违规、侵犯他人肖像权/著作权/商标权或误导性的虚假内容。',
@@ -143,26 +143,26 @@ function getBuiltinContent(slug: DocumentSlug, isZh: boolean): BuiltinDocContent
             {
               title: '3. 第三方模型与社媒平台规则',
               paragraphs: [
-                'PostPilot 仅作为效率工作台为您编排本机已授权的模型引擎及社媒发布流程。各第三方模型服务（如 Antigravity、Codex、即梦 AI、Grok、WorkBuddy 及各类第三方 API）与各社媒平台（小红书、抖音、Instagram 等）的额度、可用性与社区规范均由对应服务方独立制定和约束。',
+                'ContentPilot 仅作为效率工作台为您编排本机已授权的模型引擎及社媒发布流程。各第三方模型服务（如 Antigravity、Codex、即梦 AI、Grok、WorkBuddy 及各类第三方 API）与各社媒平台（小红书、抖音、Instagram 等）的额度、可用性与社区规范均由对应服务方独立制定和约束。',
               ],
             },
             {
               title: '4. 免责声明与条款更新',
               paragraphs: [
-                '本工作台按「现状」提供。因第三方模型接口波动、目标社媒平台风控策略调整或用户自身网络环境导致的中断与发布延迟，PostPilot 将尽量给出清晰提示，但不对第三方外部服务的连续性作出绝对担保。',
+                '本工作台按「现状」提供。因第三方模型接口波动、目标社媒平台风控策略调整或用户自身网络环境导致的中断与发布延迟，ContentPilot 将尽量给出清晰提示，但不对第三方外部服务的连续性作出绝对担保。',
               ],
             },
           ],
         }
       : {
-          badge: 'PostPilot Terms of Service',
+          badge: 'ContentPilot Terms of Service',
           updatedAt: 'Last Updated: November 2026',
-          summary: 'These terms govern your use of the PostPilot AI visual creation and multi-platform publishing studio.',
+          summary: 'These terms govern your use of the ContentPilot AI visual creation and multi-platform publishing studio.',
           sections: [
             {
               title: '1. Scope of Software',
               paragraphs: [
-                'PostPilot provides a local-first workspace for AI copy/image/video generation, Infinite Canvas branching, 6-dimension editing, realistic mobile layout preview, publish queues, and local model orchestration.',
+                'ContentPilot provides a local-first workspace for AI copy/image/video generation, Infinite Canvas branching, 6-dimension editing, realistic mobile layout preview, publish queues, and local model orchestration.',
               ],
             },
             {
@@ -184,7 +184,7 @@ function getBuiltinContent(slug: DocumentSlug, isZh: boolean): BuiltinDocContent
             {
               title: '4. Disclaimer',
               paragraphs: [
-                'PostPilot is provided on an "as-is" basis. We strive to provide clear diagnostics when external model APIs or social platforms change, without guaranteeing third-party uptime.',
+                'ContentPilot is provided on an "as-is" basis. We strive to provide clear diagnostics when external model APIs or social platforms change, without guaranteeing third-party uptime.',
               ],
             },
           ],
@@ -196,7 +196,7 @@ function getBuiltinContent(slug: DocumentSlug, isZh: boolean): BuiltinDocContent
       ? {
           badge: '账户与数据删除',
           updatedAt: '最后更新：2026 年 11 月',
-          summary: '您对 PostPilot 中的所有本地素材、草稿与模型登录态拥有完全自主清理权。',
+          summary: '您对 ContentPilot 中的所有本地素材、草稿与模型登录态拥有完全自主清理权。',
           sections: [
             {
               title: '1. 退出本机模型授权',
@@ -221,7 +221,7 @@ function getBuiltinContent(slug: DocumentSlug, isZh: boolean): BuiltinDocContent
       : {
           badge: 'Account & Data Deletion',
           updatedAt: 'Last Updated: November 2026',
-          summary: 'You have full control over deleting local assets, drafts, and model sessions in PostPilot.',
+          summary: 'You have full control over deleting local assets, drafts, and model sessions in ContentPilot.',
           sections: [
             {
               title: '1. Revoke Local Model Sessions',
@@ -250,7 +250,7 @@ function getBuiltinContent(slug: DocumentSlug, isZh: boolean): BuiltinDocContent
       ? {
           badge: '浏览器扩展隐私说明',
           updatedAt: '最后更新：2026 年 11 月',
-          summary: '说明 PostPilot 浏览器发布扩展在连接社媒创作者后台时的最小权限原则。',
+          summary: '说明 ContentPilot 浏览器发布扩展在连接社媒创作者后台时的最小权限原则。',
           sections: [
             {
               title: '1. 最小化浏览器权限',
@@ -261,7 +261,7 @@ function getBuiltinContent(slug: DocumentSlug, isZh: boolean): BuiltinDocContent
             {
               title: '2. 本地通信优先',
               paragraphs: [
-                '扩展与您本地运行的 PostPilot 工作台直接通信以完成发布状态同步，所有会话状态均由您在本机掌控，可随时在浏览器扩展管理页禁用或卸载。',
+                '扩展与您本地运行的 ContentPilot 工作台直接通信以完成发布状态同步，所有会话状态均由您在本机掌控，可随时在浏览器扩展管理页禁用或卸载。',
               ],
             },
           ],
@@ -269,7 +269,7 @@ function getBuiltinContent(slug: DocumentSlug, isZh: boolean): BuiltinDocContent
       : {
           badge: 'Browser Extension Privacy',
           updatedAt: 'Last Updated: November 2026',
-          summary: 'Minimal permissions and local-first communication principles for the PostPilot browser extension.',
+          summary: 'Minimal permissions and local-first communication principles for the ContentPilot browser extension.',
           sections: [
             {
               title: '1. Minimal Permissions',
@@ -280,7 +280,7 @@ function getBuiltinContent(slug: DocumentSlug, isZh: boolean): BuiltinDocContent
             {
               title: '2. Local Session Control',
               paragraphs: [
-                'Extension sessions communicate directly with your PostPilot workspace and can be revoked or uninstalled anytime from your browser settings.',
+                'Extension sessions communicate directly with your ContentPilot workspace and can be revoked or uninstalled anytime from your browser settings.',
               ],
             },
           ],
@@ -289,9 +289,9 @@ function getBuiltinContent(slug: DocumentSlug, isZh: boolean): BuiltinDocContent
 
   return isZh
     ? {
-        badge: 'PostPilot 数据保护说明',
+        badge: 'ContentPilot 数据保护说明',
         updatedAt: '最后更新：2026 年 11 月',
-        summary: '介绍 PostPilot 在本地桥接通信、对象存储与访问令牌管理方面的安全实践。',
+        summary: '介绍 ContentPilot 在本地桥接通信、对象存储与访问令牌管理方面的安全实践。',
         sections: [
           {
             title: '1. 本地回环隔离与令牌鉴权',
@@ -308,7 +308,7 @@ function getBuiltinContent(slug: DocumentSlug, isZh: boolean): BuiltinDocContent
         ],
       }
     : {
-        badge: 'PostPilot Data Protection',
+        badge: 'ContentPilot Data Protection',
         updatedAt: 'Last Updated: November 2026',
         summary: 'Security overview of loopback bridge authentication, local object storage, and workspace isolation.',
         sections: [
@@ -418,7 +418,7 @@ export async function ProviderDocument({ params, slug }: PageParams & { slug: Do
 
         {/* 文档页底部快捷导航 */}
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6 text-sm text-muted-foreground">
-          <span>PostPilot · AI Content Creation &amp; Multi-Platform Publishing Studio</span>
+          <span>ContentPilot · AI Content Creation &amp; Multi-Platform Publishing Studio</span>
           <div className="flex flex-wrap gap-4">
             <Link href="/websit/help-docs" className="hover:text-foreground hover:underline">
               {isZh ? '帮助文档' : 'Help Docs'}

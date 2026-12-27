@@ -1,6 +1,6 @@
 /**
- * PluginGuideContent - PostPilot 浏览器插件与平台账号连接教程
- * PostPilot Obsidian + Light Canvas 原生风格，无外部品牌截图残留
+ * PluginGuideContent - ContentPilot 浏览器插件与平台账号连接教程
+ * ContentPilot Obsidian + Light Canvas 原生风格，无外部品牌截图残留
  */
 'use client'
 
@@ -33,7 +33,7 @@ export default function PluginGuideContent() {
     ? [
         { id: 'overview', label: '插件作用与支持平台' },
         { id: 'install', label: '1. 安装与启用扩展' },
-        { id: 'authorize', label: '2. 绑定 PostPilot 工作台' },
+        { id: 'authorize', label: '2. 绑定 ContentPilot 工作台' },
         { id: 'creator-login', label: '3. 登录社媒创作者后台' },
         { id: 'sync', label: '4. 同步账号并一键发布' },
         { id: 'faq', label: '常见问题排查' },
@@ -41,7 +41,7 @@ export default function PluginGuideContent() {
     : [
         { id: 'overview', label: 'Overview & Platforms' },
         { id: 'install', label: '1. Install Extension' },
-        { id: 'authorize', label: '2. Authorize PostPilot' },
+        { id: 'authorize', label: '2. Authorize ContentPilot' },
         { id: 'creator-login', label: '3. Sign In to Creator Portals' },
         { id: 'sync', label: '4. Sync & Publish' },
         { id: 'faq', label: 'Troubleshooting FAQ' },
@@ -59,15 +59,15 @@ export default function PluginGuideContent() {
           <div className="max-w-3xl space-y-4">
             <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-foreground">
               <Puzzle className="h-3.5 w-3.5 text-[#6D28D9]" />
-              <span>{isZh ? 'PostPilot 浏览器扩展指南' : 'PostPilot Browser Extension'}</span>
+              <span>{isZh ? 'ContentPilot 浏览器扩展指南' : 'ContentPilot Browser Extension'}</span>
             </div>
             <h1 className="text-3xl font-bold tracking-tight md:text-4xl">
               {isZh ? '插件安装和使用教程' : 'Browser Extension Setup & Usage Guide'}
             </h1>
             <p className="text-base leading-relaxed text-muted-foreground">
               {isZh
-                ? '通过 PostPilot 浏览器扩展，您可以在本地浏览器中安全复用已登录的社媒创作者后台会话，实现小红书、抖音、微信视频号等平台的一键账号同步与自动化发布。'
-                : 'Use the PostPilot browser extension to reuse your active local browser creator sessions for seamless account sync and multi-platform publishing.'}
+                ? '通过 ContentPilot 浏览器扩展，您可以在本地浏览器中安全复用已登录的社媒创作者后台会话，实现小红书、抖音、微信视频号等平台的一键账号同步与自动化发布。'
+                : 'Use the ContentPilot browser extension to reuse your active local browser creator sessions for seamless account sync and multi-platform publishing.'}
             </p>
 
             <Alert className="border-border bg-background text-left">
@@ -130,8 +130,8 @@ export default function PluginGuideContent() {
             </h2>
             <p className="text-sm leading-7 text-muted-foreground">
               {isZh
-                ? '部分国内社媒平台（例如小红书、微信视频号等）不向个人开发者开放官方直发 API。安装浏览器扩展后，PostPilot 可以在您的本机浏览器内自动填充排版好的图集、视频、标题与话题，免去反复复制粘贴与重新上传。'
-                : 'Some platforms do not provide open publishing APIs for individual creators. The extension bridges your local browser creator session directly with PostPilot so your formatted media, titles, and hashtags publish cleanly.'}
+                ? '部分国内社媒平台（例如小红书、微信视频号等）不向个人开发者开放官方直发 API。安装浏览器扩展后，ContentPilot 可以在您的本机浏览器内自动填充排版好的图集、视频、标题与话题，免去反复复制粘贴与重新上传。'
+                : 'Some platforms do not provide open publishing APIs for individual creators. The extension bridges your local browser creator session directly with ContentPilot so your formatted media, titles, and hashtags publish cleanly.'}
             </p>
             <div className="flex flex-wrap gap-2">
               {platforms.map(p => (
@@ -184,30 +184,30 @@ export default function PluginGuideContent() {
                   2
                 </div>
                 <h2 className="text-lg font-semibold">
-                  {isZh ? '授权连接当前 PostPilot 工作台' : 'Authorize Your PostPilot Workspace'}
+                  {isZh ? '授权连接当前 ContentPilot 工作台' : 'Authorize Your ContentPilot Workspace'}
                 </h2>
               </div>
               <div className="space-y-2.5 text-sm leading-6 text-muted-foreground">
                 <p>
                   {isZh
-                    ? '保持 PostPilot 工作台页面处于登录状态，点击浏览器工具栏中的扩展图标：'
-                    : 'Keep PostPilot signed in and click the extension icon in your toolbar:'}
+                    ? '保持 ContentPilot 工作台页面处于登录状态，点击浏览器工具栏中的扩展图标：'
+                    : 'Keep ContentPilot signed in and click the extension icon in your toolbar:'}
                 </p>
                 <ul className="space-y-2">
                   <li className="flex items-start gap-2">
                     <KeyRound className="mt-1 h-4 w-4 shrink-0 text-[#6D28D9]" />
                     <span>
                       {isZh
-                        ? '点击扩展弹窗中的「立即授权（Authorize Now）」，授予当前本地 PostPilot 站点连接权限。'
-                        : 'Click "Authorize Now" inside the extension popup to grant access to your PostPilot workspace.'}
+                        ? '点击扩展弹窗中的「立即授权（Authorize Now）」，授予当前本地 ContentPilot 站点连接权限。'
+                        : 'Click "Authorize Now" inside the extension popup to grant access to your ContentPilot workspace.'}
                     </span>
                   </li>
                   <li className="flex items-start gap-2">
                     <ShieldCheck className="mt-1 h-4 w-4 shrink-0 text-[#6D28D9]" />
                     <span>
                       {isZh
-                        ? '授权完成后刷新 PostPilot 页面，顶部/侧栏插件状态将显示为「已就绪」。'
-                        : 'Refresh PostPilot and verify the extension indicator shows Ready.'}
+                        ? '授权完成后刷新 ContentPilot 页面，顶部/侧栏插件状态将显示为「已就绪」。'
+                        : 'Refresh ContentPilot and verify the extension indicator shows Ready.'}
                     </span>
                   </li>
                 </ul>
@@ -263,8 +263,8 @@ export default function PluginGuideContent() {
                   <RefreshCw className="mt-1 h-4 w-4 shrink-0 text-foreground" />
                   <span>
                     {isZh
-                      ? '在扩展面板或「频道管理」页面点击「同步账号」，已登录的平台账号会自动出现在 PostPilot 频道列表中。'
-                      : 'Click Sync inside the extension or Channels page to import active accounts into PostPilot.'}
+                      ? '在扩展面板或「频道管理」页面点击「同步账号」，已登录的平台账号会自动出现在 ContentPilot 频道列表中。'
+                      : 'Click Sync inside the extension or Channels page to import active accounts into ContentPilot.'}
                   </span>
                 </li>
                 <li className="flex items-start gap-2.5">
@@ -302,8 +302,8 @@ export default function PluginGuideContent() {
                 </h3>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
                   {isZh
-                    ? 'A：通常是因为只登录了小红书浏览主页，尚未打开「小红书创作者中心（creator.xiaohongshu.com）」。请在同一浏览器打开创作者中心并完成登录，再回到 PostPilot 刷新同步。'
-                    : 'A: Make sure you also open and authenticate inside creator.xiaohongshu.com in the same browser profile, then refresh PostPilot.'}
+                    ? 'A：通常是因为只登录了小红书浏览主页，尚未打开「小红书创作者中心（creator.xiaohongshu.com）」。请在同一浏览器打开创作者中心并完成登录，再回到 ContentPilot 刷新同步。'
+                    : 'A: Make sure you also open and authenticate inside creator.xiaohongshu.com in the same browser profile, then refresh ContentPilot.'}
                 </p>
               </Card>
               <Card className="border-border p-5 shadow-none">

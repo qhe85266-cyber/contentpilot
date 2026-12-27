@@ -1,6 +1,6 @@
 /**
- * PluginNotInstalled - PostPilot 浏览器扩展安装引导组件
- * 提供真实可下载的 PostPilot 原生 Manifest V3 扩展包（.zip）与 3 步加载说明
+ * PluginNotInstalled - ContentPilot 浏览器扩展安装引导组件
+ * 提供真实可下载的 ContentPilot 原生 Manifest V3 扩展包（.zip）与 3 步加载说明
  */
 
 'use client'
@@ -50,14 +50,14 @@ export function PluginNotInstalled() {
 
   return (
     <div className="flex flex-col items-center py-6 px-4">
-      {/* PostPilot 扩展徽标 */}
+      {/* ContentPilot 扩展徽标 */}
       <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-back text-white shadow-[0_10px_24px_-8px_rgba(67,56,202,0.5)]">
         <Puzzle className="h-8 w-8" />
       </div>
 
-      <h3 className="mb-1.5 text-lg font-semibold text-foreground">安装 PostPilot 浏览器扩展</h3>
+      <h3 className="mb-1.5 text-lg font-semibold text-foreground">安装 ContentPilot 浏览器扩展</h3>
       <p className="mb-6 max-w-sm text-center text-xs leading-6 text-muted-foreground">
-        PostPilot 原生本地扩展（Manifest V3），用于在本地浏览器安全桥接小红书、抖音与视频号创作者后台。
+        ContentPilot 原生本地扩展（Manifest V3），用于在本地浏览器安全桥接小红书、抖音与视频号创作者后台。
       </p>
 
       {/* 真实本地下载 */}
@@ -65,7 +65,7 @@ export function PluginNotInstalled() {
         <Button className="w-full gap-2" asChild>
           <a href={PLUGIN_DOWNLOAD_LINKS.package} download="postpilot-extension.zip">
             <Download className="h-4 w-4" />
-            下载 PostPilot 扩展包 (.zip)
+            下载 ContentPilot 扩展包 (.zip)
           </a>
         </Button>
       </div>

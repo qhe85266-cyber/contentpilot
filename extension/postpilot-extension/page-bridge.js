@@ -1,5 +1,5 @@
 /**
- * PostPilot Page Bridge — exposes PostPilotPlugin & compatible AIToEarnPlugin interface on window.
+ * ContentPilot Page Bridge — exposes PostPilotPlugin & compatible AIToEarnPlugin interface on window.
  */
 (() => {
   let reqSeq = 0
@@ -12,7 +12,7 @@
     if (!entry) return
     pending.delete(id)
     if (ok) entry.resolve(data)
-    else entry.reject(new Error(error || 'PostPilot extension request failed'))
+    else entry.reject(new Error(error || 'ContentPilot extension request failed'))
   })
 
   function callExt(action, payload = {}) {
@@ -23,14 +23,14 @@
       setTimeout(() => {
         if (pending.has(id)) {
           pending.delete(id)
-          reject(new Error('PostPilot 扩展响应超时'))
+          reject(new Error('ContentPilot 扩展响应超时'))
         }
       }, 8000)
     })
   }
 
   const api = {
-    brand: 'PostPilot',
+    brand: 'ContentPilot',
     version: '1.0.0',
     async checkPermission() {
       return await callExt('checkPermission')

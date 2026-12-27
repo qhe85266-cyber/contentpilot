@@ -1,5 +1,5 @@
 /**
- * PostPilot Content Bridge — relays postMessage between page-bridge.js and service worker.
+ * ContentPilot Content Bridge — relays postMessage between page-bridge.js and service worker.
  */
 (() => {
   const script = document.createElement('script')

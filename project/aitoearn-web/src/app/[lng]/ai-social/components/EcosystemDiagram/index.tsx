@@ -1,6 +1,6 @@
 /**
- * EcosystemDiagram - PostPilot AI 创作到多平台分发动态星环交互图
- * 保留精致的星轨旋转、脉冲能量流与点击切换节点动效，内容完全重构为 PostPilot 核心闭环
+ * EcosystemDiagram - ContentPilot AI 创作到多平台分发动态星环交互图
+ * 保留精致的星轨旋转、脉冲能量流与点击切换节点动效，内容完全重构为 ContentPilot 核心闭环
  */
 'use client'
 
@@ -97,10 +97,10 @@ export function EcosystemDiagram() {
       <div className="mx-auto max-w-5xl">
         <div className="mb-8 text-center">
           <h2 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">
-            PostPilot AI 创作到分发闭环
+            ContentPilot AI 创作到分发闭环
           </h2>
           <p className="mt-1.5 text-xs text-muted-foreground sm:text-sm">
-            点击星轨上的任意环节，了解 PostPilot 如何将创意直达全平台
+            点击星轨上的任意环节，了解 ContentPilot 如何将创意直达全平台
           </p>
         </div>
 
@@ -109,7 +109,7 @@ export function EcosystemDiagram() {
           <div className="relative z-10 px-6 py-10 md:px-12 md:py-12">
             {/* 桌面端动态星环双核架构 */}
             <div className="hidden items-center justify-center gap-10 md:flex lg:gap-14">
-              {/* 左侧主星环：PostPilot 创作引擎 */}
+              {/* 左侧主星环：ContentPilot 创作引擎 */}
               <div className="relative h-[300px] w-[300px] lg:h-[330px] lg:w-[330px]">
                 <div className="pointer-events-none absolute -inset-4 rounded-full bg-gradient-to-r from-indigo-500/8 via-violet-500/8 to-sky-500/8 blur-2xl animate-pulse" />
 
@@ -123,7 +123,7 @@ export function EcosystemDiagram() {
                 {/* 内核星球 */}
                 <div className="absolute inset-[74px] flex items-center justify-center overflow-hidden rounded-full border border-primary/15 bg-gradient-to-br from-indigo-50/95 via-white to-violet-50/95 shadow-[inset_0_0_24px_rgba(79,70,229,0.12),0_10px_28px_-10px_rgba(67,56,202,0.22)]">
                   <div className="text-center">
-                    <div className="text-[10.5px] font-semibold uppercase tracking-widest text-primary">PostPilot</div>
+                    <div className="text-[10.5px] font-semibold uppercase tracking-widest text-primary">ContentPilot</div>
                     <div className="mt-0.5 text-base font-bold text-foreground">创作核心</div>
                   </div>
                 </div>

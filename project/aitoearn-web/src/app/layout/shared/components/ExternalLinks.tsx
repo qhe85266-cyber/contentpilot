@@ -20,7 +20,7 @@ export function ExternalLinks({ collapsed = false, isMobile = false }: ExternalL
         <Link
           href={DOCS_URL}
           className="flex items-center justify-center w-8 h-8 rounded-md text-muted-foreground/70 hover:bg-accent hover:text-foreground transition-colors"
-          title="PostPilot 帮助文档"
+          title="ContentPilot 帮助文档"
         >
           <BookOpen className="w-3.5 h-3.5" />
         </Link>

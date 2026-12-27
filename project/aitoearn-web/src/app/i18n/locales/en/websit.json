@@ -1,36 +1,36 @@
 {
   "helpDocs": {
-    "title": "PostPilot Documentation",
-    "description": "Complete product guide for PostPilot — AI visual creation, Infinite Canvas, Multi-Dimensional Editing, Phone Layout Studio, and Local LLM Engine setup.",
-    "keywords": "PostPilot, documentation, AI content studio, Infinite Canvas, Multi-Dimensional Editing, social publishing, local LLM"
+    "title": "ContentPilot Documentation",
+    "description": "Complete product guide for ContentPilot — AI visual creation, Infinite Canvas, Multi-Dimensional Editing, Phone Layout Studio, and Local LLM Engine setup.",
+    "keywords": "ContentPilot, documentation, AI content studio, Infinite Canvas, Multi-Dimensional Editing, social publishing, local LLM"
   },
   "privacyPolicy": {
     "title": "Privacy Policy",
-    "description": "How PostPilot handles creative assets, local model credentials, and publishing workflows under a local-first architecture.",
-    "keywords": "PostPilot, privacy policy, local-first, data protection, credential isolation"
+    "description": "How ContentPilot handles creative assets, local model credentials, and publishing workflows under a local-first architecture.",
+    "keywords": "ContentPilot, privacy policy, local-first, data protection, credential isolation"
   },
   "termsOfService": {
     "title": "Terms of Service",
-    "description": "Usage terms, AI-generated content ownership, and third-party model and platform compliance for PostPilot.",
-    "keywords": "PostPilot, terms of service, user agreement, AI content guidelines"
+    "description": "Usage terms, AI-generated content ownership, and third-party model and platform compliance for ContentPilot.",
+    "keywords": "ContentPilot, terms of service, user agreement, AI content guidelines"
   },
   "dataDeletion": {
     "title": "Account & Data Deletion",
-    "description": "How to cleanly remove local creative assets, drafts, and local engine sessions in PostPilot.",
-    "keywords": "PostPilot, data deletion, local cleanup, sign out"
+    "description": "How to cleanly remove local creative assets, drafts, and local engine sessions in ContentPilot.",
+    "keywords": "ContentPilot, data deletion, local cleanup, sign out"
   },
   "dataProtection": {
     "title": "Data Protection Overview",
-    "description": "Security practices, loopback bridge token auth, and local storage isolation in PostPilot.",
-    "keywords": "PostPilot, data protection, local bridge security"
+    "description": "Security practices, loopback bridge token auth, and local storage isolation in ContentPilot.",
+    "keywords": "ContentPilot, data protection, local bridge security"
   },
   "extensionPrivacy": {
     "title": "Browser Extension Privacy",
-    "description": "Minimal browser permissions and local session sync rules used by the PostPilot extension.",
-    "keywords": "PostPilot, browser extension, permissions, privacy"
+    "description": "Minimal browser permissions and local session sync rules used by the ContentPilot extension.",
+    "keywords": "ContentPilot, browser extension, permissions, privacy"
   },
   "providerDocument": {
-    "heading": "PostPilot Docs",
+    "heading": "ContentPilot Docs",
     "current": "Back to Help Docs",
     "bundled": "Back to Studio"
   }

@@ -604,7 +604,7 @@ export function CanvasAgentDrawer({
                 </PopoverContent>
               </Popover>
 
-              {/* 视觉生成模型 & 参数面板（参考即梦双栏结构，升级 PostPilot 轻奢玻璃风） */}
+              {/* 视觉生成模型 & 参数面板（参考即梦双栏结构，升级 ContentPilot 轻奢玻璃风） */}
               <Popover open={mediaPanelOpen} onOpenChange={setMediaPanelOpen}>
                 <PopoverTrigger asChild>
                   <button

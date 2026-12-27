@@ -682,7 +682,7 @@ export function ProfileTab({ onClose }: ProfileTabProps) {
               <div className="min-w-0">
                 <div className="text-xs font-semibold text-foreground">浏览器插件</div>
                 <div className={cn('truncate text-[11px]', pluginReady ? 'text-emerald-600' : 'text-muted-foreground')}>
-                  {pluginReady ? '已连接就绪' : '下载 PostPilot 扩展'}
+                  {pluginReady ? '已连接就绪' : '下载 ContentPilot 扩展'}
                 </div>
               </div>
             </div>

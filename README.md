@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="./showcase/logo.png" width="76" height="76" alt="PostPilot Logo" />
+<img src="./showcase/logo.png" width="76" height="76" alt="ContentPilot Logo" />
 
-# PostPilot · AI 内容策划、视觉创作与多端排期工作台
+# ContentPilot · AI 内容策划、视觉创作与多端排期工作台
 
 **面向品牌营销、电商视觉与自媒体团队的一体化本地优先 AI 内容生产与分发工作台**  
 打通 **AI 运营策划与五格式导出 → 7 平台仿真手机排版工坊 → 快捷生图 / 无限画布 / 多维改图 → 排期日历与专用排版草稿箱 → 14 项内置技能与本机多模型路由** 全链路闭环。
@@ -13,19 +13,19 @@
 
 <br />
 
-![PostPilot AI 策划台主界面](./showcase/images/planner.webp)
+![ContentPilot AI 策划台主界面](./showcase/images/planner.webp)
 
 </div>
 
 ---
 
-## 核心价值：为什么做 PostPilot？
+## 核心价值：为什么做 ContentPilot？
 
 大多数 AIGC 工具只停留在「聊一句、出一张图」，真正落地品牌内容运营或自媒体矩阵时，创作者往往需要在 **文案工具、生图/视频工具、精修软件、手机排版预览、多个社媒发布后台** 之间频繁切换。
 
-**PostPilot** 基于开源项目 [AiToEarn](https://github.com/yikart/AiToEarn) 深度重构，解决四个关键断层：
+**ContentPilot** 基于开源项目 [AiToEarn](https://github.com/yikart/AiToEarn) 深度重构，解决四个关键断层：
 
-| 核心能力 | 解决的痛点 | PostPilot 的做法 |
+| 核心能力 | 解决的痛点 | ContentPilot 的做法 |
 | :--- | :--- | :--- |
 | **1. 策划与排版深度解耦又一键联动** | 聊出来的方案难落地、做好图还要到处手动裁比例与复贴文案 | 「AI 策划台」专注跨平台一鱼多吃与 **Word/PDF/HTML/Excel/MD 打包导出**；「排版工坊」专注 **7 平台仿真手机预览**，一键存入草稿箱或直接排期发布 |
 | **2. 商业视觉三模式协同生产** | 产品精修图、写实人像、海报与短视频需要反复改镜头、改光影、做系列延展 | 提供 **快捷工作台 + 无限画布（支持 @ 引用与多模型） + 6 维自定义改图**，主体稳定可控 |

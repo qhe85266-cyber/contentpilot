@@ -1,5 +1,5 @@
 /**
- * PromptGallery - PostPilot 精选商业创作案例画廊
+ * PromptGallery - ContentPilot 精选商业创作案例画廊
  * 展示真实商业视频与视觉大片，支持交互预览与一键填入 AI 对话发布
  */
 'use client'
@@ -41,7 +41,7 @@ const PromptGallery = memo(({ onApplyPrompt, className }: PromptGalleryProps) =>
         <div className="mb-7 text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-primary/20 bg-primary/[0.06] px-3 py-1 text-[11px] font-medium text-primary">
             <Sparkles className="h-3 w-3" />
-            PostPilot 商业实战案例
+            ContentPilot 商业实战案例
           </span>
           <h2 className="mt-3 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
             精选创作示例

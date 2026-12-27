@@ -1,5 +1,5 @@
 /**
- * AgentFeatures - PostPilot 精简交互式核心创作能力轮播（6 大核心模块）
+ * AgentFeatures - ContentPilot 精简交互式核心创作能力轮播（6 大核心模块）
  */
 'use client'
 

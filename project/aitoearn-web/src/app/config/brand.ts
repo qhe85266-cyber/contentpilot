@@ -1,1 +1,1 @@
-export const BRAND_TITLE = 'PostPilot'
+export const BRAND_TITLE = 'ContentPilot'

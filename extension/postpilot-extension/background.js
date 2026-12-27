@@ -1,5 +1,5 @@
 /**
- * PostPilot Browser Extension — Background Service Worker
+ * ContentPilot Browser Extension — Background Service Worker
  * Handles workspace authorization state and creator portal helpers locally.
  */
 const CREATOR_URLS = {
@@ -13,7 +13,7 @@ chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
 
   if (msg.type === 'POSTPILOT_CHECK_PERMISSION') {
     chrome.storage.local.get(['postpilot_authorized'], (res) => {
-      sendResponse({ granted: Boolean(res.postpilot_authorized), version: '1.0.0', brand: 'PostPilot' })
+      sendResponse({ granted: Boolean(res.postpilot_authorized), version: '1.0.0', brand: 'ContentPilot' })
     })
     return true
   }

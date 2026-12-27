@@ -1,5 +1,5 @@
 /**
- * PromptGallery 静态资源数据 - PostPilot 精选商业与社媒创作案例
+ * PromptGallery 静态资源数据 - ContentPilot 精选商业与社媒创作案例
  */
 
 export interface PostPilotShowcaseItem {

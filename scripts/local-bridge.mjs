@@ -3987,7 +3987,7 @@ async function handleWorkBuddyAuthLogout(res) {
   const engine = await detectWorkBuddy(true)
   sendJson(res, 200, {
     ok: true,
-    detail: '已退出 PostPilot 的 WorkBuddy 登录态（不影响桌面端），可重新点击「一键网页登录」。',
+    detail: '已退出 ContentPilot 的 WorkBuddy 登录态（不影响桌面端），可重新点击「一键网页登录」。',
     engine,
   })
 }

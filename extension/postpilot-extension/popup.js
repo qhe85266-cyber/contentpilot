@@ -4,12 +4,12 @@ const openBtn = document.getElementById('openBtn')
 
 function render(granted) {
   if (granted) {
-    statusText.innerHTML = '<span class="dot ok"></span>已授权 PostPilot'
+    statusText.innerHTML = '<span class="dot ok"></span>已授权 ContentPilot'
     authBtn.textContent = '取消本地授权'
   }
   else {
     statusText.innerHTML = '<span class="dot wait"></span>未授权工作台'
-    authBtn.textContent = '立即授权当前 PostPilot 工作台'
+    authBtn.textContent = '立即授权当前 ContentPilot 工作台'
   }
 }
 

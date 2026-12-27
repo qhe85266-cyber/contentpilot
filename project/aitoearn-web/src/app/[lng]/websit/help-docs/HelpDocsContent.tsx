@@ -1,6 +1,6 @@
 /**
- * HelpDocsContent - PostPilot 内置帮助文档中心
- * 参考成熟开源产品文档结构，采用 PostPilot Obsidian + Light Canvas 视觉风格
+ * HelpDocsContent - ContentPilot 内置帮助文档中心
+ * 参考成熟开源产品文档结构，采用 ContentPilot Obsidian + Light Canvas 视觉风格
  */
 'use client'
 
@@ -66,7 +66,7 @@ export default function HelpDocsContent({ lng }: HelpDocsContentProps) {
             <div className="max-w-3xl space-y-4">
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-muted/60 px-3 py-1 text-xs font-medium text-foreground">
                 <BookOpen className="h-3.5 w-3.5 text-[#6D28D9]" />
-                <span>{isZh ? 'PostPilot 产品文档中心' : 'PostPilot Documentation'}</span>
+                <span>{isZh ? 'ContentPilot 产品文档中心' : 'ContentPilot Documentation'}</span>
               </div>
               <h1 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
                 {isZh
@@ -75,8 +75,8 @@ export default function HelpDocsContent({ lng }: HelpDocsContentProps) {
               </h1>
               <p className="text-base leading-relaxed text-muted-foreground">
                 {isZh
-                  ? 'PostPilot 专为内容创作者、品牌设计与社媒运营打造：在本地直连多家前沿大模型与即梦视觉引擎，打通「商业生图 / 短视频 → 无限画布衍生 → 多维改图精修 → 仿真手机排版 → 13 平台发布待办」全流程。'
-                  : 'PostPilot unites local LLM & visual engines into one streamlined workflow: commercial image/video generation, Infinite Canvas exploration, 6-dimension consistent editing, realistic mobile layout preview, and 13-platform publishing queues.'}
+                  ? 'ContentPilot 专为内容创作者、品牌设计与社媒运营打造：在本地直连多家前沿大模型与即梦视觉引擎，打通「商业生图 / 短视频 → 无限画布衍生 → 多维改图精修 → 仿真手机排版 → 13 平台发布待办」全流程。'
+                  : 'ContentPilot unites local LLM & visual engines into one streamlined workflow: commercial image/video generation, Infinite Canvas exploration, 6-dimension consistent editing, realistic mobile layout preview, and 13-platform publishing queues.'}
               </p>
               <div className="flex flex-wrap gap-3 pt-1">
                 <Button asChild size="sm" className="gap-1.5">
@@ -188,8 +188,8 @@ export default function HelpDocsContent({ lng }: HelpDocsContentProps) {
             </div>
             <p className="leading-7 text-muted-foreground">
               {isZh
-                ? '传统社媒内容生产往往割裂在多个工具之间：在聊天工具里写文案、去生图网站抽卡、下载到修图软件调尺寸、再逐个打开平台后台上传排期。PostPilot 将这五个环节整合在同一个本地优先工作台内，让单人或小团队也能高效量产商业级内容。'
-                : 'Traditional content production splits copywriting, image/video generation, retouching, layout preview, and multi-platform scheduling across disconnected apps. PostPilot unifies all five stages in a single local-first studio.'}
+                ? '传统社媒内容生产往往割裂在多个工具之间：在聊天工具里写文案、去生图网站抽卡、下载到修图软件调尺寸、再逐个打开平台后台上传排期。ContentPilot 将这五个环节整合在同一个本地优先工作台内，让单人或小团队也能高效量产商业级内容。'
+                : 'Traditional content production splits copywriting, image/video generation, retouching, layout preview, and multi-platform scheduling across disconnected apps. ContentPilot unifies all five stages in a single local-first studio.'}
             </p>
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {[
@@ -455,8 +455,8 @@ export default function HelpDocsContent({ lng }: HelpDocsContentProps) {
             </div>
             <p className="leading-7 text-muted-foreground">
               {isZh
-                ? 'PostPilot 通过宿主机本地桥接服务（127.0.0.1:18787，带独立访问令牌校验）安全调用您电脑上已安装的官方 CLI 与桌面客户端，直接复用现有订阅额度，无需把个人账号凭证上传到外部服务器。'
-                : 'PostPilot communicates with local CLIs on your machine over a token-protected loopback bridge (127.0.0.1:18787), reusing your existing subscriptions without uploading credentials.'}
+                ? 'ContentPilot 通过宿主机本地桥接服务（127.0.0.1:18787，带独立访问令牌校验）安全调用您电脑上已安装的官方 CLI 与桌面客户端，直接复用现有订阅额度，无需把个人账号凭证上传到外部服务器。'
+                : 'ContentPilot communicates with local CLIs on your machine over a token-protected loopback bridge (127.0.0.1:18787), reusing your existing subscriptions without uploading credentials.'}
             </p>
 
             <div className="overflow-x-auto rounded-xl border border-border bg-card">
@@ -527,14 +527,14 @@ export default function HelpDocsContent({ lng }: HelpDocsContentProps) {
                 {
                   q: isZh ? 'WorkBuddy 登录后如何同步最新模型列表？' : 'How does WorkBuddy sync the latest available models?',
                   a: isZh
-                    ? 'PostPilot 会在您完成 WorkBuddy 网页登录后，自动通过本机 WorkBuddy 会话协议动态拉取您当前账号已开通的最新模型（包括 Hy4、Hy4 Flash 免费版、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、GLM-5.3、Kimi-K3.1-Pro、MiniMax-M3.1-Flash 等）。如 WorkBuddy 客户端刚上新模型，在「AI 模型配置」页面点击右上角「刷新状态」即可立即同步。'
-                    : 'Once signed in, PostPilot queries your live WorkBuddy session dynamically to fetch every latest model enabled on your account. Click "Refresh Status" in AI Models anytime to sync newly released models.',
+                    ? 'ContentPilot 会在您完成 WorkBuddy 网页登录后，自动通过本机 WorkBuddy 会话协议动态拉取您当前账号已开通的最新模型（包括 Hy4、Hy4 Flash 免费版、DeepSeek-V4.1-Flash、DeepSeek-V4-Pro、GLM-5.3、Kimi-K3.1-Pro、MiniMax-M3.1-Flash 等）。如 WorkBuddy 客户端刚上新模型，在「AI 模型配置」页面点击右上角「刷新状态」即可立即同步。'
+                    : 'Once signed in, ContentPilot queries your live WorkBuddy session dynamically to fetch every latest model enabled on your account. Click "Refresh Status" in AI Models anytime to sync newly released models.',
                 },
                 {
-                  q: isZh ? '在 PostPilot 中退出 Grok 或 WorkBuddy 会影响我的桌面客户端吗？' : 'Does signing out in PostPilot affect my desktop app?',
+                  q: isZh ? '在 ContentPilot 中退出 Grok 或 WorkBuddy 会影响我的桌面客户端吗？' : 'Does signing out in ContentPilot affect my desktop app?',
                   a: isZh
                     ? 'WorkBuddy 采用独立隔离的认证目录存储于本地项目工作区，退出登录不会影响您原本的 WorkBuddy 桌面客户端登录态。'
-                    : 'WorkBuddy uses an isolated local auth directory inside your workspace, so signing out in PostPilot never affects your desktop WorkBuddy client.',
+                    : 'WorkBuddy uses an isolated local auth directory inside your workspace, so signing out in ContentPilot never affects your desktop WorkBuddy client.',
                 },
                 {
                   q: isZh ? '生成的商业图片和视频保存在哪里？' : 'Where are my generated images and videos stored?',
