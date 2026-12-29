@@ -1183,9 +1183,19 @@ export function InfiniteCanvasStudio({
     setAgentAttachments([])
     setAgentBusy(true)
 
+    const imageUrls = new Set(snapshotAttachments.filter(attachment => attachment.kind === 'image').map(attachment => attachment.url))
+    if (selectedNode?.kind === 'image' && selectedNode.url) imageUrls.add(selectedNode.url)
+    const prompt = [
+      { type: 'text', text: finalPrompt },
+      ...[...imageUrls].slice(0, 6).map(url => ({
+        type: 'image',
+        source: { type: 'url', url: new URL(url, window.location.origin).href },
+      })),
+    ]
+
     try {
       const abort = await agentApi.createTaskWithSSE(
-        { prompt: finalPrompt, taskId: agentTaskId, includePartialMessages: true },
+        { prompt, model: agentTextModel, taskId: agentTaskId, includePartialMessages: true },
         (msg: SSEMessage) => {
           if (msg.type === 'init' && msg.taskId) {
             setAgentTaskId(msg.taskId)

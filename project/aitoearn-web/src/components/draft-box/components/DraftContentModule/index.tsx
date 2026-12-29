@@ -143,9 +143,10 @@ function DraftContentModule({
   useEffect(() => {
     if (embedded) return
     try {
-      const saved = window.localStorage.getItem(STUDIO_MODE_STORAGE_KEY)
-      if (saved === 'classic' || saved === 'canvas' || saved === 'evolution') {
-        setStudioViewMode(saved)
+      const requested = new URLSearchParams(window.location.search).get('studio')
+      const mode = requested ?? window.localStorage.getItem(STUDIO_MODE_STORAGE_KEY)
+      if (mode === 'classic' || mode === 'canvas' || mode === 'evolution') {
+        setStudioViewMode(mode)
       }
       else {
         setStudioViewMode('classic')

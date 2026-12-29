@@ -1,0 +1,13 @@
+# Only share the reviewed examples. Local notes and exports contain instance-specific data.
+/*
+!/.gitignore
+!/README.md
+!/提示词.md
+!/AI 策划原稿.md
+!/画布副驾选图.md
+!/发布排版草稿箱.png
+!/发布排期周历.png
+!/生成图/
+/生成图/*
+!/生成图/01-电商主图.png
+!/生成图/02-窗边场景.png

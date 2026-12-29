@@ -44,6 +44,8 @@ services:
   aitoearn-server:
     image: aitoearn-workspace-server:local
     pull_policy: build
+    environment:
+      AWS_REQUEST_CHECKSUM_CALCULATION: WHEN_REQUIRED
     build:
       context: ./project/aitoearn-backend
       dockerfile: Dockerfile.studio-server

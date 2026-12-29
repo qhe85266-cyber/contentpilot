@@ -1,255 +1,47 @@
-<div align="center">
-
-<a href="https://docs.aitoearn.ai/zh/home"><img src="presentation/aitoearn-logo.png" alt="AiToEarn" width="360"></a>
-
-**OPC（一人会社）のための AI コンテンツマーケティングエージェント**
-
-[![Stars](https://img.shields.io/github/stars/yikart/AiToEarn?style=flat-square&color=3ECF8E&logo=github)](https://github.com/yikart/AiToEarn/stargazers)
-[![License](https://img.shields.io/badge/license-MIT-3ECF8E?style=flat-square)](LICENSE)
-[![Node](https://img.shields.io/badge/node-20.18.x-3ECF8E?style=flat-square&logo=node.js)](https://nodejs.org/about/releases)
-[![Docs](https://img.shields.io/badge/docs-aitoearn.ai-3ECF8E?style=flat-square)](https://docs.aitoearn.ai/en/home)
-
-<a href="https://trendshift.io/repositories/20785"><img src="https://trendshift.io/api/badge/repositories/20785" alt="Trendshift"></a>
+# ContentPilot · コンテンツ制作ワークスペース
 
 [简体中文](README.md) · [English](README_EN.md) · 日本語
 
-</div>
+1 枚の商品写真をもとに、小紅書の投稿文、抖音の 15 秒動画の絵コンテ、Bilibili の構成案を作成できます。キャンバスで表紙を比較し、スマートフォンでの見え方を確認してから下書きに保存します。
 
-**収益化 · 公開 · エンゲージメント · クリエイト —— AI によるコンテンツ収益化のオールインワンプラットフォーム。**
+**[水出し茶ボトルの制作例](demo/contentpilot-tea/README.md)** · [ローカルで起動](#ローカルで起動) · [モデル設定ガイド（中国語）](本地使用说明.md) · [MIT ライセンス](LICENSE)
 
-AiToEarn は AI エージェントの自動化により、OPC（一人会社）、クリエイター、ブランド、企業が世界中の主要プラットフォームでコンテンツを構築・配信・収益化するのを支援します。
+![水出し茶ボトルの下書き一覧。投稿先ごとに表紙、本文、ハッシュタグを表示](demo/contentpilot-tea/发布排版草稿箱.png)
 
-- **中国**：抖音（Douyin） · 小紅書（Rednote） · 快手（Kuaishou） · bilibili · 視頻号（WeChat Channels） · 微信公式アカウント
-- **グローバル**：TikTok · YouTube · Facebook · Instagram · Threads · X（Twitter） · Pinterest · LinkedIn
+## 制作例を試す
 
----
+[制作例](demo/contentpilot-tea/README.md)には中国語のプロンプト、3 媒体向けの原稿、2 枚の生成画像、投稿カレンダーの画面を収録しています。ファイルの閲覧にアプリのインストールやモデルの契約は不要です。
 
-## AI アシスタントプラグイン
+1. [企画原稿](demo/contentpilot-tea/AI%20策划原稿.md)から小紅書向けのタイトル、本文、ハッシュタグをコピーします。
+2. [窓辺の写真](demo/contentpilot-tea/生成图/02-窗边场景.png)を表紙にし、2 枚目は[スタジオ風の画像](demo/contentpilot-tea/生成图/01-电商主图.png)でボトルの細部を見せます。
+3. 「排版工坊」で小紅書の画像投稿を選び、原稿と画像を追加します。スマートフォンのプレビューを確認し、「存入草稿箱」で保存します。
+4. 「发布排期 → 排版草稿箱」で結果を確認します。制作例のカレンダーにある 10 件はローカルのサンプルで、実際の投稿は行っていません。
 
-MCP サーバーに加え、AiToEarn には **プラグインとスキルバンドル** が付属しています。作成 → 編集 → 投稿 → 収益化までの全工程をカバーし、複雑なプロンプトは不要です。
+## ローカルで起動
 
-お使いの AI アシスタント（Claude Code / Codex / Trae / 豆包 / 千问 / 千问办公 / Kimi Work / DeepSeek Harness）のチャット欄に下記を貼り付けるだけでインストールできます（API Key の取得、設定、検証まで AI が案内します）：
+macOS に Python 3、Node.js、Compose v2 対応の Docker Desktop をインストールします。初回起動時にイメージを取得し、フロントエンドとバックエンドをビルドして `.local-run/` に設定を作成します。
 
-```text
-https://github.com/yikart/AiToEarn/tree/main/skills のプラグインパッケージをインストールしてください
+```sh
+git clone https://github.com/qhe85266-cyber/contentpilot.git
+cd contentpilot
+./启动本地版.command --start
 ```
 
-プラットフォームごとのインストール方法と詳細は [AiToEarn ドキュメント](https://docs.aitoearn.ai/en/use/installer-pack) をご覧ください。
+[ワークスペース](http://localhost:8080/zh-CN)または[レイアウト編集画面](http://localhost:8080/zh-CN/ai-social?tab=publisher)を開きます。`./启动本地版.command --status` で稼働状況を確認できます。`./启动本地版.command --stop` でデータを残したまま停止できます。
 
-> 💡 WorkBuddy をご利用の方はインストール不要：組み込みの公式エキスパート「**自媒体运营增长变现专家**」を「专家」ページで検索するだけでそのまま使えます。
->
-> ![WorkBuddy 公式エキスパート「自媒体运营增长变现专家」](assets/workbuddy-expert.png)
+ローカル版は管理者として自動ログインするため、信頼できる端末でのみ利用してください。新しい文章や画像の生成には CLI または API の設定が必要です。選択したサービスに入力文や参考画像が送信され、料金が発生する場合があります。実際の投稿には投稿先アカウントの認証も必要です。
 
----
+## 主な機能と画面
 
-## 特別なご支援に感謝 ❤️
+| 作業 | 画面 |
+| --- | --- |
+| 媒体ごとに原稿を作成し、Word、PDF、HTML、CSV、Markdown に書き出す | [企画](showcase/images/planner.webp) · [エクスポート](showcase/images/chat-export.webp) |
+| 商品画像を生成し、光や背景、アングルを比較する | [スタジオ](showcase/images/workspace.webp) · [キャンバス](showcase/images/canvas.webp) · [バリエーション](showcase/images/remix.webp) |
+| 表紙や本文を確認し、下書きと投稿予定を管理する | [レイアウト](showcase/images/layout-workshop.webp) · [週間カレンダー](demo/contentpilot-tea/发布排期周历.png) |
+| 作業ごとにモデルを選び、制作ツールを管理する | [モデル](showcase/images/models-hub.webp) · [スキル](showcase/images/skills-catalog.webp) |
 
-<table align="center">
-  <tr>
-    <td align="center" width="120">
-      <a href="https://metaso.cn/minimax-h3/?s=ATE"><img src="docs/sponsors/metaso-logo.png" alt="秘塔科技" width="100"></a><br>
-      <a href="https://metaso.cn/minimax-h3/?s=ATE"><strong>秘塔科技</strong></a>
-    </td>
-    <td align="left">
-      <a href="https://metaso.cn/minimax-h3/?s=ATE">秘塔科技</a>の本プロジェクトへのご支援に感謝します！<br>
-      <strong>MiniMax H3 動画生成 API｜秘塔科技</strong><br>
-      秘塔科技は高コストパフォーマンスな MiniMax H3 動画生成サービスを提供しています：<strong>768P はわずか 0.09 元/秒、2K はわずか 0.15 元/秒</strong>。ネイティブ 2K と音声・映像の同期に対応し、API は <strong>OpenAI プロトコル</strong>と互換性があり、<strong>ComfyUI</strong> にも対応しています。GPU を自前で用意する必要はありません。<br>
-      🎁 <a href="https://metaso.cn/minimax-h3/?s=ATE">AiToEarn 専用リンクから登録</a>すると、無料クレジットと限定特典を受け取れます。<br>
-      ビジネスに関するお問い合わせは WeChat：metasota12 まで
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="120">
-      <a href="https://www.fastaitoken.com/register?aff=AITOEARN&promo=AITOEARN&utm=aiearn"><img src="docs/sponsors/fastaitoken-logo.png" alt="FastAIToken" width="100"></a><br>
-      <a href="https://www.fastaitoken.com/register?aff=AITOEARN&promo=AITOEARN&utm=aiearn"><strong>FastAIToken</strong></a>
-    </td>
-    <td align="left">
-      <a href="https://www.fastaitoken.com/register?aff=AITOEARN&promo=AITOEARN&utm=aiearn">FastAIToken</a>の本プロジェクトへのご支援に感謝します！<br>
-      <strong>大規模モデルのテキスト・画像・動画ワンストップ接続｜FastAIToken</strong><br>
-      FastAIToken は Claude / GPT / Gemini / DeepSeek などの大規模モデルに対し、テキスト・画像・動画のワンストップ接続を提供します：<br>
-      · ChatGPT / OpenAI 0.06x の超低倍率<br>
-      · MiniMax H3 768P 0.07 元/秒<br>
-      · Seedance 480P 0.1 元/秒<br>
-      · 法人向けの請求書発行に対応<br>
-      🎁 <a href="https://www.fastaitoken.com/register?aff=AITOEARN&promo=AITOEARN&utm=aiearn">AiToEarn 専用リンクから登録</a>すると、限定特典を受け取れます。<br>
-      公式サイト：<a href="https://www.fastaitoken.com/register?aff=AITOEARN&promo=AITOEARN&utm=aiearn">www.fastaitoken.com</a> ／ QQ サポートグループ：1054566214
-    </td>
-  </tr>
-</table>
+## ソースコードとクレジット
 
----
-
-## 目次
-
-- [主な機能](#主な機能)
-- [クイックスタート](#クイックスタート)
-- [MCP 統合](#mcp-統合)
-- [Docker デプロイ](#docker-ワンクリックデプロイ)
-- [最新情報](#最新情報)
-- [コミュニティとサポート](#コミュニティとサポート)
-- [推奨プロジェクト](#推奨プロジェクト)
-
----
-
-## 主な機能
-
-AiToEarn はクリエイターの完全な収益化パイプラインを中心に、4 つのエージェント機能を提供します：**収益化 · 公開 · エンゲージメント · クリエイト**。
-
-### 💰 Monetize —— コンテンツで稼ぐ
-
-AiToEarn の最重要目標：すべてのクリエイターが稼げるようにすること。クリエイターはプラットフォーム上でコンテンツを販売し、ブランドのプロモーションタスクを完了できます。すべての決済は成果報酬型です：
-
-| 決済モード | 正式名称 | 意味 |
-|---------|---------|------|
-| **CPS** | Cost Per Sale | 売上額に基づいて決済 |
-| **CPE** | Cost Per Engagement | エンゲージメント数に基づいて決済 |
-| **CPM** | Cost Per Mille | 再生数に基づいて決済 |
-
-![Monetize](presentation/monetize-cn.png)
-
-### 📢 Publish —— コンテンツ公開
-
-ワンクリックで 14+ の主要プラットフォームにコンテンツを配信。プラットフォームごとに手作業で投稿する日々を終わらせましょう。統一カレンダーで全プラットフォームの公開日時をスケジューリングできます。
-
-![Publish](presentation/publish-cn.png) ![Channels](presentation/channel-cn.png)
-
-▶ デモ動画：[YouTube — Publish](https://www.youtube.com/watch?v=5041jEKaiU8)
-
-### 💬 Engage —— コンテンツエンゲージメント
-
-AiToEarn ブラウザ拡張により、対応プラットフォーム全体でエンゲージメント運用を自動化：自動いいね・保存・フォロー、AI によるコメントへのスマート返信、「リンクを知りたい」「どこで購入？」など高コンバージョン信号の検出、ブランド言及のリアルタイム監視とホットトピックへの積極的な参加。
-
-▶ デモ動画：[YouTube — Engage](https://youtu.be/-QoHNrZBmp0)
-
-### 🎨 Create —— コンテンツ制作
-
-コンテンツ制作ワークフローをエージェントで再構築。必要内容をエージェントに伝えるだけで、アイデアから完成品までを自動で処理します：
-
-- **動画**：Grok / Veo / Seedance などの動画生成モデル、動画翻訳、動画編集を自動呼び出し
-- **画像 / テキスト**：Nano Banana などの最新の画像モデルを呼び出し、高品質な視覚コンテンツを自動生成
-- **一括生成**：タスクを一括投入すればエージェントが並列で複数コンテンツを生成。マトリックスアカウント運用や大規模配信に最適
-
-▶ デモ動画：[YouTube — Create](https://youtu.be/y900LxIrZT4)
-
----
-
-## クイックスタート
-
-| 方法 | 対象 | デプロイ | エントリ |
-|------|------|---------|---------|
-| [① ウェブサイトで直接使う](#-ウェブサイトで直接使う) | すべてのユーザー | ❌ | [aitoearn.cn](https://aitoearn.cn/) · [aitoearn.ai](https://aitoearn.ai/) |
-| [② MCP 統合](#mcp-統合) | Claude / Cursor などの AI アシスタントユーザー | ❌ | MCP 統合セクション参照 |
-| [③ Docker デプロイ](#docker-ワンクリックデプロイ) | 自己デプロイしたいチーム | ✅ サーバー | 下記 3 コマンド |
-
-### ① ウェブサイトで直接使う
-
-設定不要、ブラウザを開くだけで利用できます：
-
-- 🇨🇳 中国ユーザー：[aitoearn.cn](https://aitoearn.cn/)
-- 🌍 海外ユーザー：[aitoearn.ai](https://aitoearn.ai/)
-
-最初に何を話せばいいかわからない？アカウント登録後、下記のプロンプトをそのままチャット欄に貼り付けて送信するだけです（テーマは自分のものに差し替えてください。AI が文章作成・画像生成・投稿まで自動で行います）：
-
-```text
-「週末に家でハンドドリップコーヒーを楽しむ」について、小紅書（Rednote）の画像つき投稿を作成して、生活感のある画像 3 枚を添えて、気楽で自然な雰囲気の文章にし、できたら私の小紅書アカウントに直接公開してください。
-```
-
----
-
-## MCP 統合
-
-> 前提条件：先に [API Key](https://docs.aitoearn.ai/en/use/api-key) を取得してください（設定 → API Key → 作成）。
-
-AiToEarn は MCP プロトコルに対応するすべての AI アシスタントと連携できます。**API Key の環境に合ったアドレスを選択**してください。環境と Key が一致しないと `401` が返ります：
-
-| 環境 | MCP アドレス | SSE アドレス |
-|------|-------------|-------------|
-| 中国版 | `https://aitoearn.cn/api/unified/mcp` | `https://aitoearn.cn/api/unified/sse` |
-| 国際版 | `https://aitoearn.ai/api/unified/mcp` | `https://aitoearn.ai/api/unified/sse` |
-
-### Claude Desktop
-
-`claude_desktop_config.json` を編集し、以下を追加：
-
-```json
-{
-  "mcpServers": {
-    "aitoearn": {
-      "type": "http",
-      "url": "https://aitoearn.ai/api/unified/mcp",
-      "headers": {
-        "x-api-key": "your-api-key"
-      }
-    }
-  }
-}
-```
-
-### Cursor / その他の AI アシスタント
-
-MCP 設定に **MCP アドレス** と **認証ヘッダー**（`x-api-key: your-api-key`）を入力してください。各ツールの手順とスクリーンショット入り解説は [docs の MCP ガイド](https://docs.aitoearn.ai/api-reference/post-api-ai-agent-mcp) をご覧ください。
-
-> 💡 セルフホストの場合、`aitoearn.ai` をご自身のアドレス（例：`localhost:8080`）に置き換えてください。
-
----
-
-## Docker ワンクリックデプロイ
-
-> 前提条件：[Docker](https://docs.docker.com/get-docker/) がインストール済み。3 コマンドで完結し、データベースの手動インストールは不要です：
-
-```bash
-git clone https://github.com/yikart/AiToEarn.git
-cd AiToEarn
-# 起動前に DOCKER_DEPLOYMENT_EN.md に従って認証キーを設定し、JWT_SECRET をエクスポートしてください。
-docker compose up -d
-```
-
-起動後 **[http://localhost:8080](http://localhost:8080)** を開けばすぐに利用できます。
-
-**強く推奨：Relay の設定** —— 公式の認証情報を借りて抖音・小紅書・TikTok などの OAuth 認可を完了でき、各プラットフォームで開発者アカウントを申請する必要がなくなります。Relay・AI モデルプロバイダー・本番環境・ストレージなどの完全なデプロイガイドは [Docker デプロイガイド](https://docs.aitoearn.ai/en/use/installer) をご覧ください。
-
----
-
-## 最新情報
-
-| 日付 | バージョン | 主な内容 |
-|------|-----------|---------|
-| 2026-06-23 | [v2.5](https://github.com/yikart/AiToEarn/releases/tag/v2.5.0) | Relay の設定を設定管理画面で操作可能にし、Server Relay（投稿プラットフォームの認可用）と AI Relay（プラットフォーム提供の AI モデル利用用）に分割；オープンプラットフォームを追加 |
-| 2026-05-21 | [v2.4](https://github.com/yikart/AiToEarn/releases/tag/v2.4.0) | 草稿生成に HappyHorse 1.0 と Seedance 2.0 を追加。動画・图文草稿の一括生成、マルチモデル選択、参考画像・動画、対象プラットフォーム制限、文案プロンプトを強化；全新の UI スタイルを導入し、Twitter/X の探索・エンゲージメントを強化 |
-| 2026-03-26 | [v2.1](https://www.aitoearn.ai/) | コンテンツ取引マーケットプレイス公開；MCP プロトコル対応——Claude、Cursor など MCP 対応の Agent や大モデルで AiToEarn を利用可能 |
-| 2026-02-07 | [v1.8](https://www.aitoearn.ai/) | オフライン店舗プロモーションソリューションを追加。レストラン、小売店、民宿、美容室、ジムなど多業態に対応し、オフラインのプロモーション活動を実行可能なオンライン拡散タスクに変換。コンテンツ投稿とユーザー参加の仕組みで、店舗のオンライン露出と来店流量を拡大 |
-| 2025-12-15 | [v1.4.3](https://github.com/yikart/AiToEarn/releases/tag/v1.4.3) | 「All In Agent」の始まり！コンテンツの自動生成・公開、および AiToEarn の操作を支援するスーパー AI エージェントを追加 |
-| 2025-11-28 | [v1.4.0](https://github.com/yikart/AiToEarn/releases/tag/v1.4.0) | アプリ内自動更新に対応；作成画面に要約、拡張、画像生成、動画生成、タグ生成など豊富な AI 機能を追加し、Nano Banana Pro に対応 |
-| 2025-11-12 | [v1.3.2](https://github.com/yikart/AiToEarn/releases/tag/v1.3.2) | オープンソースで完全に使用可能な初のバージョン |
-| 2025-09-16 | [v1.0.18](https://github.com/yikart/AiToEarn/releases/tag/v1.0.18) | 初の海外展開版：FB / IG / Threads / X / YouTube / TikTok / Pinterest |
-| 2025-02-26 | [v0.1.1](https://github.com/yikart/AiToEarn/releases/tag/v0.1.1) | 初のオープンソース版：小紅書 / 抖音 / 快手 / 視頻号 ワンクリック投稿 |
-
----
-
-## コミュニティとサポート
-
-ご利用中の疑問や異常は、まず [GitHub Issues](https://github.com/yikart/AiToEarn/issues) までご連絡ください。一元管理してお返しします。
-
-機能要望やフィードバックは Issue で歓迎しますが、外部からの Pull Request は現状受け付けておりません。新機能と修正は公式チームが評価のうえ対応します。
-
-- **Telegram**：[t.me/+447704864210](https://t.me/+447704864210)
-- **企業微信（WeCom）**：下の QR コードをスキャン
-- **貢献ガイド**：[docs 貢献ガイド](https://docs.aitoearn.ai/en/use/contributing)
-
-![WeCom QR コード](presentation/wecom-qr.jpg)
-
----
-
-## 推奨プロジェクト
-
-- [AtomGit ホスティング](https://atomgit.com/yikart/AitoEarn)
-- [MuseTalk](https://github.com/TMElyralab/MuseTalk)
-- [video_spider](https://github.com/5ime/video_spider)
-- [CosyVoice](https://github.com/FunAudioLLM/CosyVoice?tab=readme-ov-file)
-- [facefusion](https://github.com/facefusion/facefusion)
-- [NarratoAI](https://github.com/linyqh/NarratoAI)
-- [MoneyPrinterTurbo](https://github.com/harry0703/MoneyPrinterTurbo)
-
----
-
-MIT License · © AiToEarn Team
+- [Next.js フロントエンド](project/aitoearn-web) · [NestJS バックエンド](project/aitoearn-backend) · [ローカルモデルとの連携](scripts/local-bridge.mjs)
+- リポジトリのルートで `node --test scripts/local-bridge.test.mjs` を実行できます。模擬 CLI を使うため、モデルにログインせずにモデル選択、メディア設定、ローカル API の認証を確認できます。
+- ContentPilot は [PostPilot](https://github.com/hxy940219220-collab/postpilot) と [AiToEarn](https://github.com/yikart/AiToEarn) をベースにしています。本リポジトリにはローカル起動設定、キャンバスでの画像参照、モデル選択、水出し茶ボトルの制作例を収録しています。著作権表示と利用条件は [LICENSE](LICENSE) をご覧ください。

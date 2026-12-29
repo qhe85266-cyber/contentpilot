@@ -1404,7 +1404,7 @@ export function LivePreviewStudio({ groupId }: { groupId: string }) {
                               <span>ContentPilot Studio</span>
                               <BadgeCheck className="h-3.5 w-3.5 fill-[#1D9BF0] text-white" />
                             </div>
-                            <div className="text-[10.5px] text-muted-foreground">@PostPilot_AI</div>
+                            <div className="text-[10.5px] text-muted-foreground">@ContentPilot_AI</div>
                           </div>
                         </div>
                         <MoreHorizontal className="h-4 w-4 text-muted-foreground" />

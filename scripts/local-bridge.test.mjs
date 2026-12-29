@@ -1,6 +1,29 @@
 import assert from 'node:assert/strict'
-import test from 'node:test'
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import test, { after } from 'node:test'
 
+// Keep probes offline, even if the developer has logged in to the real CLIs.
+const home = mkdtempSync(join(tmpdir(), 'contentpilot-bridge-'))
+after(() => rmSync(home, { recursive: true, force: true }))
+process.env.HOME = home
+process.env.FOLDFRAME_DATA_DIR = join(home, 'bridge')
+process.env.FOLDFRAME_WORKBUDDY_HOME = join(home, 'workbuddy')
+const cli = join(home, 'mock-cli')
+writeFileSync(cli, `#!/bin/sh
+case "$1" in
+  --version) echo '1.0.0' ;;
+  models) echo '["sample-model"]' ;;
+  *) exit 1 ;;
+esac
+`, { mode: 0o700 })
+for (const engine of ['AGY', 'CODEX', 'DREAMINA', 'GROK', 'WORKBUDDY']) {
+  process.env[engine + '_BIN'] = cli
+}
+mkdirSync(join(home, '.codex'))
+writeFileSync(join(home, '.codex', 'config.toml'), 'model = "unsupported-model"\n')
+writeFileSync(join(home, '.codex', 'models_cache.json'), JSON.stringify([{ slug: 'sample-model' }]))
 process.env.LOCAL_BRIDGE_TOKEN = 'test-secret-token-123'
 process.env.LOCAL_WEB_PORT = '8080'
 
@@ -162,13 +185,14 @@ test('parseGrokEventLine and parseWorkBuddyEventLine normalize streaming & resul
   assert.equal(wbResult[0]?.usage?.total_tokens, 42)
 })
 
-test('detectAllEngines discovers installed host CLIs (codex, dreamina, grok, workbuddy)', async () => {
+test('detectAllEngines discovers the configured CLI executables', async () => {
   const engines = await bridge.detectAllEngines()
-  assert.equal(engines.codex.installed, true)
-  assert.equal(engines.dreamina.installed, true)
-  assert.equal(engines.grok.installed, true)
-  assert.equal(engines.workbuddy.installed, true)
-  assert.equal(typeof engines.agy.installed, 'boolean')
+  for (const id of ['agy', 'codex', 'dreamina', 'grok', 'workbuddy']) {
+    assert.equal(engines[id].installed, true)
+    assert.equal(engines[id].path, cli)
+  }
+  assert.equal(engines.dreamina.loggedIn, false)
+  assert.equal(engines.codex.loggedIn, false)
   assert.equal('ollama' in engines, false)
 })
 
@@ -240,7 +264,8 @@ test('parseDreaminaLoginOutput extracts OAuth device flow fields', () => {
 
 test('resolveCodexInvocationOptions selects a valid fallback when default model is unsupported', () => {
   const spec = bridge.resolveCodexInvocationOptions(undefined)
-  assert.ok(spec.effectiveModel && typeof spec.effectiveModel === 'string')
+  assert.equal(spec.effectiveModel, 'sample-model')
+  assert.equal(spec.fallbackFrom, 'unsupported-model')
   assert.ok(Array.isArray(spec.candidates))
 })
 

@@ -2415,7 +2415,12 @@ function prepareAgentWorkspace(runId, mcpUrl, skillsDir) {
 async function handleAgentRun(body, req, res) {
   const runId = String(body.runId || randomBytes(8).toString('hex'))
   const engine = ['agy', 'codex', 'grok', 'workbuddy'].includes(body.engine) ? body.engine : 'agy'
-  const model = normalizeEngineModel(engine, body.model)
+  const normalizedModel = normalizeEngineModel(engine, body.model)
+  // The Agent backend sends a bare model slug, optionally ending in @effort.
+  const codexTarget = engine === 'codex'
+    ? parseLocalModelTarget(`codex:${String(body.model || '').trim().replace(/^codex[:/]/i, '')}`)
+    : undefined
+  const model = codexTarget ? codexTarget.model : normalizedModel
   const sessionId = body.sessionId ? String(body.sessionId) : undefined
   const mcpUrl = String(body.mcpUrl || '')
   const skillsDir = body.skillsDir && existsSync(body.skillsDir) ? body.skillsDir : DEFAULT_SKILLS_DIR
@@ -2514,9 +2519,11 @@ async function handleAgentRun(body, req, res) {
           '-c', 'mcp_servers.foldframe.tool_timeout_sec=300',
         ]
       : []
-    const effortOverride = codexSpec.effortArg
-      ? ['-c', `model_reasoning_effort="${codexSpec.effortArg}"`]
-      : []
+    const requestedEffort = codexTarget?.effort
+    const effort = ['low', 'medium', 'high', 'xhigh'].includes(requestedEffort)
+      ? requestedEffort
+      : codexSpec.effortArg
+    const effortOverride = effort ? ['-c', `model_reasoning_effort="${effort}"`] : []
     const codexSafetyFlags = [
       '--disable', 'computer_use',
       '--disable', 'shell_tool',
